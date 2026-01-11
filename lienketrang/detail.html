@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết con vật</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container detail-container">
+    <h1 id="animalName"></h1>
+    <p id="animalDesc" style="font-style: italic; color: #ff0000;"></p>
+
+    <div id="animalImages" class="gallery"></div>
+
+    <a href="index.html" class="btn-back">Back to Home</a>
+</div>
+
+<footer class="main-footer">
+    <div class="container footer-content">
+        <div class="footer-info">
+            <h3>Website: Danh sách động vật</h3>
+            <p>Học sinh: <b>Phạm Quốc Việt</b></p>
+            <p>Hotline: 0335 671 936</p>
+            <p>
+                Facebook:
+                <a href="https://www.facebook.com/bdi.edu.vn" target="_blank">
+                    Trường Trung cấp công nghiệp Bình Dương
+                </a>
+            </p>
+        </div>
+
+        <div class="footer-map">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62685.30132598959!2d106.74007799718852!3d10.900419871092451"
+                width="300"
+                height="150"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</footer>
+
+<script>
+window.onload = function () {
+    const rawData = localStorage.getItem("selectedAnimal");
+
+    if (!rawData) return;
+
+    const animal = JSON.parse(rawData);
+
+    document.getElementById("animalName").innerText = animal.ten;
+    document.getElementById("animalDesc").innerText = animal.mota;
+
+    const imgContainer = document.getElementById("animalImages");
+    imgContainer.innerHTML = "";
+
+    animal.gallery.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.className = "detail-img";
+        imgContainer.appendChild(img);
+    });
+};
+</script>
+
+</body>
+</html>
